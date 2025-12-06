@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Allergen Site Builder — Working</title>
+    <meta name="theme-color" content="#311b4f"/>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container head-wrap">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <span class="brand-title">Allergen Site Builder — Simple</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>1) Restaurant</h2>
+        <div class="grid">
+          <div>
+            <label class="label" for="brandName">Restaurant name</label>
+            <input id="brandName" class="input" placeholder="Cafe Tu Tu Tango" />
+          </div>
+          <div class="colors">
+            <div><span>Dark Purple</span><input id="colorPurple" type="color" value="#311b4f" /></div>
+            <div><span>Dark Yellow</span><input id="colorYellow" type="color" value="#b58b00" /></div>
+            <div><span>Dark Red</span><input id="colorRed" type="color" value="#8b1c1c" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Menu grid (click to add X and cycle color)</h2>
+        <div class="toolbar">
+          <button id="addRow" class="btn" type="button">+ Add Row</button>
+          <button id="delRow" class="btn" type="button">– Delete Selected Row</button>
+          <button id="toggleCategory" class="btn" type="button">Mark/Unmark as Category</button>
+          <div class="sp"></div>
+          <button id="downloadXlsx" class="btn" type="button">Download Spreadsheet (.xlsx)</button>
+        </div>
+        <div class="legend">
+          <span>Click a cell to cycle:</span>
+          <span class="chip chip-black" title="cannot modify">Black X</span>
+          <span class="chip chip-red" title="modifiable">Red X</span>
+          <span class="chip chip-blue" title="cross contamination">Blue X</span>
+        </div>
+
+        <div class="sheet-wrap">
+          <table id="sheet" class="sheet" aria-label="Spreadsheet">
+            <thead>
+              <tr>
+                <th>Item / Category</th>
+                <th>Dairy</th><th>Eggs</th><th>Fish</th><th>Shellfish</th><th>Tree Nuts</th><th>Peanuts</th><th>Wheat / Gluten</th><th>Soy</th><th>Sesame</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3) Preview</h2>
+        <div class="preview-toolbar">
+          <button id="buildPreview" class="btn" type="button">Build preview</button>
+          <span class="muted">Shows “Contains (any)” vs “Free of (all)”.</span>
+        </div>
+        <div id="preview" class="preview"></div>
+      </section>
+
+      <section class="card">
+        <h2>4) Generate website</h2>
+        <button id="downloadZip" class="btn" type="button" disabled>Download Website (ZIP)</button>
+        <span class="muted">Ready to deploy on GitHub Pages.</span>
+      </section>
+    </main>
+
+    <footer class="footer">© <span id="year"></span> Allergen Site Builder — Simple</footer>
+    <script>window.COMMON_ALLERGENS = ['Dairy', 'Eggs', 'Fish', 'Shellfish', 'Tree Nuts', 'Peanuts', 'Wheat / Gluten', 'Soy', 'Sesame'];</script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
